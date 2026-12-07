@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ALMSA | لوحة الإدارة</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- تسجيل الدخول -->
+<main id="loginScreen" class="auth hidden">
+  <form id="loginForm" class="auth-card" novalidate>
+    <img src="favicon.png" alt="" width="84" height="84">
+    <h1>لوحة إدارة ALMSA</h1>
+    <p class="muted">رابطة طلاب كلية الطب — جامعة السلام</p>
+    <div class="fld"><label for="email">البريد الإلكتروني</label><input id="email" type="email" dir="ltr" autocomplete="username" required></div>
+    <div class="fld"><label for="password">كلمة المرور</label><div class="pw"><input id="password" type="password" dir="ltr" autocomplete="current-password" required><button type="button" id="togglePw" aria-label="إظهار/إخفاء">👁</button></div></div>
+    <button class="btn primary block" id="loginBtn" type="submit">تسجيل الدخول</button>
+    <div id="loginMsg" class="auth-msg" role="alert"></div>
+    <a href="#" id="forgot" class="muted small">نسيت كلمة المرور؟</a>
+  </form>
+</main>
+
+<!-- تعيين كلمة مرور (رابط الاستعادة) -->
+<main id="resetScreen" class="auth hidden">
+  <form id="resetForm" class="auth-card" novalidate>
+    <h1>تعيين كلمة مرور جديدة</h1>
+    <div class="fld"><label for="rp1">كلمة المرور الجديدة</label><input id="rp1" type="password" dir="ltr" autocomplete="new-password"></div>
+    <div class="fld"><label for="rp2">تأكيد كلمة المرور</label><input id="rp2" type="password" dir="ltr" autocomplete="new-password"></div>
+    <button class="btn primary block" type="submit">حفظ</button>
+    <div id="resetMsg" class="auth-msg" role="alert"></div>
+  </form>
+</main>
+
+<!-- التطبيق -->
+<div id="appShell" class="shell hidden">
+  <aside id="side" class="side" aria-label="القائمة الرئيسية">
+    <div class="side-brand"><img src="favicon.png" alt="" width="42" height="42"><div><b>ALMSA</b><small>لوحة الإدارة</small></div></div>
+    <nav id="nav"></nav>
+    <div class="side-foot"><div id="who" class="who"></div><a class="btn sm block" id="siteLink" href="../" target="_blank" rel="noopener">↗ فتح الموقع</a><button class="btn sm ghost block" id="logout" type="button">تسجيل الخروج</button></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="main">
+    <header class="topbar"><button class="ib menu" id="menuBtn" type="button" aria-label="القائمة">☰</button><span class="tb-title">ALMSA — لوحة الإدارة</span><span class="spacer"></span><button class="ib" id="themeBtn" type="button" title="الوضع الداكن/الفاتح">🌓</button></header>
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/modules.js"></script>
+<script src="js/views.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
