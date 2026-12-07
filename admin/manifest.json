@@ -1,0 +1,22 @@
+
+{
+  "id": "/ALMSAa/admin/",
+  "name": "ALMSA - لوحة الإدارة",
+  "short_name": "ALMSA Admin",
+  "description": "لوحة إدارة رابطة طلاب كلية الطب بجامعة السلام",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/ALMSAa/admin/",
+  "scope": "/ALMSAa/admin/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f7fb",
+  "theme_color": "#173b63",
+  "icons": [
+    {
+      "src": "favicon.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}
