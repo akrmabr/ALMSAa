@@ -1,4 +1,5 @@
-name: ALMSA - Extract and Deploy
+
+name: ALMSA - Build and Publish
 
 on:
   push:
@@ -11,31 +12,25 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: github-pages
+  group: almsa-deployment
   cancel-in-progress: true
 
 jobs:
   deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Extract ALMSA project
+      - name: Extract ALMSA
         run: |
+          set -e
+
           mkdir -p extracted public
+
           unzip -q ALMSA_v4.zip -d extracted
 
           test -f extracted/almsa/site/index.html
@@ -48,21 +43,25 @@ jobs:
 
           touch public/.nojekyll
 
-      - name: Verify deployment files
+          echo "ALMSA extraction completed"
+
+      - name: Verify website
         run: |
+          set -e
+
           test -f public/index.html
-          test -f public/admin/index.html
           test -f public/config.js
+          test -f public/admin/index.html
           test -f public/admin/config.js
 
-          echo "ALMSA files extracted successfully"
+          echo "Website files verified"
 
-      - name: Upload website
-        uses: actions/upload-pages-artifact@v3
+      - name: Publish to GitHub Pages branch
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          path: public
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-        
+          personal_token: ${{ secrets.GH_PAGES_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./public
+          force_orphan: true
+          commit_message: "Deploy ALMSA website"
+          
